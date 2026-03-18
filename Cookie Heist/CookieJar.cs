@@ -9,6 +9,7 @@ namespace MainJar
     public class CookieJar
     {
         public static int jar { get; set; }
+        
 
 
         public static void Iniliatize()
@@ -18,21 +19,34 @@ namespace MainJar
 
         public async Task StealingCookies(Kid kid)
         {
-            if (jar > 0)
+            while (true)
             {
                 await kid.CookiesGrabbing();
-                Console.WriteLine($"{Kid.Name} stealth a cookie");
-                Console.WriteLine("Cookies left:");
-                Console.WriteLine(jar);
+                lock (typeof(CookieJar))
+                {
+
+                    if (jar <= 0)
+                    {
+
+                        Console.WriteLine("There is no cookies in the jar");
+                        Console.WriteLine("Cookies in the jar");
+                        Console.WriteLine(jar);
+                        return;
+                    }
+
+
+                    jar--;
+                        kid.cookieCounter++;
+
+                        Console.WriteLine($"{kid.Name} stealth a cookie");
+                        Console.WriteLine("Cookies left:");
+                        Console.WriteLine(jar);
+                    
+                }
             }
-            else
-            {
-                Console.WriteLine("There is no cookies in the jar");
-                Console.WriteLine("Cookies in the jar");
-                Console.WriteLine(jar);
+
+
             }
 
         }
-
-    }
 }

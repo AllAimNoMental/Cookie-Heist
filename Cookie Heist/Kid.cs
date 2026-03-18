@@ -8,8 +8,9 @@ namespace Kids
 
     public  class Kid
     {
-       static public string Name { get; set; }
-        static public int cookieCounter { get; set; }
+        private static Random rnd = new Random();
+         public string Name { get; set; }
+         public int cookieCounter { get; set; }
 
         public Kid(string name)
         {
@@ -19,12 +20,11 @@ namespace Kids
 
         public  async Task CookiesGrabbing()
         {
-            Random rnd = new Random();
-            int RandomDelay = rnd.Next(100, 400);
+            
+            int RandomDelay = rnd.Next(1000, 4000);
            
             await Task.Delay(RandomDelay);
-            CookieJar.jar--;
-            cookieCounter++;
+            
 
 
         }
